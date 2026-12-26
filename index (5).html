@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gnosoft Académico - I.E. Pedro Cuadro Herrera</title>
+<style>
+  :root {
+    --blue: #1980b0;
+    --blue-dark: #136890;
+    --navy: #0d3250;
+    --gold: #f5b51a;
+    --bg: #f1f5f9;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #cbd5e1;
+    --danger: #dc2626;
+    --white: #ffffff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  body { background: var(--bg); color: var(--text); min-height: 100vh; }
+
+  /* ===== LOGIN VIEW ===== */
+  #loginView {
+    min-height: 100vh;
+    background: var(--blue);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 28px 18px 20px;
+    color: var(--white);
+  }
+  .login-top {
+    width: 100%;
+    max-width: 420px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  .login-crest { width: 88px; height: 88px; flex-shrink: 0; }
+  .login-school-text { text-align: center; flex: 1; }
+  .login-school-text h1 { font-size: 1.05rem; font-weight: 800; line-height: 1.25; letter-spacing: 0.3px; }
+  .login-school-text p { font-size: 0.9rem; margin-top: 6px; opacity: 0.95; line-height: 1.25; }
+
+  .login-card {
+    background: var(--white);
+    color: var(--text);
+    width: 100%;
+    max-width: 420px;
+    border-radius: 6px;
+    padding: 26px 22px 24px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+  }
+  .login-card h2 {
+    font-size: 1.7rem;
+    font-weight: 500;
+    color: #334155;
+    margin-bottom: 18px;
+  }
+  .field-group { margin-bottom: 16px; }
+  .field-group label { display: block; font-size: 0.95rem; color: #334155; margin-bottom: 6px; }
+  .input-wrap {
+    display: flex;
+    align-items: stretch;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 4px;
+    overflow: hidden;
+    background: var(--white);
+    transition: border-color 0.2s;
+  }
+  .input-wrap:focus-within { border-color: var(--blue); }
+  .input-wrap.error { border-color: var(--danger) !important; box-shadow: 0 0 0 2px rgba(220,38,38,0.15); }
+  .input-icon {
+    background: var(--blue);
+    color: var(--white);
+    width: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .input-wrap input {
+    border: none;
+    outline: none;
+    padding: 11px 12px;
+    font-size: 0.98rem;
+    flex: 1;
+    min-width: 0;
+    color: #1e293b;
+  }
+  .toggle-pass {
+    background: #f8fafc;
+    border: none;
+    border-left: 1px solid #e2e8f0;
+    width: 44px;
+    cursor: pointer;
+    color: #64748b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .login-error {
+    display: none;
+    color: var(--danger);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-align: center;
+    margin: -4px 0 12px;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    padding: 8px 10px;
+    border-radius: 4px;
+  }
+  .btn-ingresar {
+    width: 100%;
+    background: var(--blue);
+    color: var(--white);
+    border: none;
+    border-radius: 4px;
+    padding: 12px;
+    font-size: 1.05rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn-ingresar:hover { background: var(--blue-dark); }
+  .forgot-link {
+    display: block;
+    text-align: center;
+    margin: 18px 0 20px;
+    color: var(--blue);
+    text-decoration: none;
+    font-size: 0.98rem;
+  }
+  .social-row {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+  }
+  .social-btn {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 700;
+  }
+  .social-fb { background: #3b5998; }
+  .social-ig { background: #58a846; }
+  .social-tw { background: #1da1f2; }
+  .social-yt { background: #cd201f; }
+
+  .store-row {
+    width: 100%;
+    max-width: 420px;
+    display: flex;
+    gap: 12px;
+    margin: 22px 0 18px;
+  }
+  .store-badge {
+    flex: 1;
+    background: #000000;
+    color: var(--white);
+    border-radius: 7px;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+  .store-badge small { display: block; font-size: 0.62rem; letter-spacing: 0.3px; opacity: 0.85; }
+  .store-badge strong { display: block; font-size: 0.92rem; font-weight: 600; }
+
+  .login-footer {
+    text-align: center;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    opacity: 0.95;
+  }
+
+  /* ===== APP VIEW ===== */
+  #appView { display: none; min-height: 100vh; flex-direction: column; }
+  .app-header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 64px;
+    background: var(--blue);
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 14px;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+  }
+  .header-left { display: flex; align-items: center; gap: 10px; }
+  .menu-btn {
+    background: none;
+    border: none;
+    color: var(--white);
+    cursor: pointer;
+    padding: 6px;
+    display: flex;
+    align-items: center;
+  }
+  .header-logo-circle {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3px;
+    flex-shrink: 0;
+  }
+  .header-title { line-height: 1.1; }
+  .header-title span { display: block; font-size: 0.8rem; opacity: 0.95; }
+  .header-title strong { display: block; font-size: 1.12rem; font-weight: 700; }
+  .btn-salir {
+    background: transparent;
+    border: 1.5px solid rgba(255,255,255,0.75);
+    color: var(--white);
+    border-radius: 10px;
+    padding: 7px 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-salir:hover { background: rgba(255,255,255,0.14); }
+
+  /* Drawer */
+  .drawer-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    z-index: 200;
+  }
+  .drawer-backdrop.open { display: block; }
+  .drawer {
+    position: fixed;
+    top: 0; bottom: 0; left: 0;
+    width: 280px;
+    max-width: 85vw;
+    background: var(--white);
+    z-index: 210;
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 4px 0 18px rgba(0,0,0,0.2);
+  }
+  .drawer.open { transform: translateX(0); }
+  .drawer-head {
+    background: var(--blue);
+    color: var(--white);
+    padding: 18px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .drawer-nav { padding: 10px 0; overflow-y: auto; flex: 1; }
+  .nav-item {
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: #374151;
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.95rem;
+    text-align: left;
+    cursor: pointer;
+    border-left: 4px solid transparent;
+  }
+  .nav-item:hover { background: #f1f5f9; }
+  .nav-item.active { background: #e0f2fe; color: var(--blue-dark); font-weight: 600; border-left-color: var(--blue); }
+  .nav-item svg { width: 22px; height: 22px; flex-shrink: 0; }
+
+  /* Main content */
+  .app-main {
+    margin-top: 64px;
+    padding: 18px 14px 40px;
+    max-width: 960px;
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .section-page { display: none; }
+  .section-page.active { display: block; }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    color: #374151;
+  }
+  .section-header svg { width: 30px; height: 30px; flex-shrink: 0; }
+  .section-header h2 { font-size: 1.4rem; font-weight: 600; color: #374151; }
+
+  .card {
+    background: var(--white);
+    border-radius: 8px;
+    padding: 16px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    margin-bottom: 14px;
+    border: 1px solid #e2e8f0;
+  }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+  .stat-label { font-size: 0.82rem; color: var(--muted); }
+  .stat-value { font-size: 1.35rem; font-weight: 700; color: var(--navy); margin-top: 4px; }
+
+  /* Tabs */
+  .tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 12px; }
+  .tab-btn {
+    background: var(--white);
+    border: 1px solid var(--border);
+    color: #334155;
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+  .tab-btn.active { background: var(--blue); color: var(--white); border-color: var(--blue); font-weight: 600; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  th, td { padding: 10px; border-bottom: 1px solid #e2e8f0; text-align: left; }
+  th { background: #f8fafc; color: #334155; font-weight: 600; }
+  .table-wrap { overflow-x: auto; }
+
+  /* Accordion */
+  .accordion-item { border: 1px solid #e2e8f0; border-radius: 6px; margin-bottom: 8px; overflow: hidden; background: var(--white); }
+  .accordion-head {
+    width: 100%;
+    background: #f8fafc;
+    border: none;
+    padding: 13px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #1e293b;
+    cursor: pointer;
+    text-align: left;
+  }
+  .accordion-body { display: none; padding: 12px 14px; font-size: 0.9rem; color: #475569; border-top: 1px solid #e2e8f0; }
+  .accordion-item.open .accordion-body { display: block; }
+  .badge { display: inline-block; padding: 3px 8px; border-radius: 12px; font-size: 0.78rem; font-weight: 600; background: #e0f2fe; color: #0369a1; }
+  .badge-green { background: #dcfce7; color: #166534; }
+  .badge-amber { background: #fef3c7; color: #92400e; }
+</style>
+</head>
+<body>
+
+<!-- Reusable Official Crest Symbol -->
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="pch-crest" viewBox="0 0 220 220">
+    <!-- Top arched ribbon -->
+    <path d="M18 78 A98 98 0 0 1 202 78 L184 96 A72 72 0 0 0 36 96 Z" fill="#0d3250" stroke="#f5b51a" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M22 78 L8 88 L26 94 L32 82 Z" fill="#0d3250" stroke="#f5b51a" stroke-width="3"/>
+    <path d="M198 78 L212 88 L194 94 L188 82 Z" fill="#0d3250" stroke="#f5b51a" stroke-width="3"/>
+    <defs>
+      <path id="topArc" d="M36 74 A78 78 0 0 1 184 74"/>
+      <path id="botArc" d="M30 144 A82 82 0 0 0 190 144"/>
+    </defs>
+    <text font-size="14" font-weight="800" fill="#ffffff" letter-spacing="0.4">
+      <textPath href="#topArc" startOffset="50%" text-anchor="middle">INSTITUCIÓN EDUCATIVA</textPath>
+    </text>
+
+    <!-- Bottom arched ribbon -->
+    <path d="M16 140 A99 99 0 0 0 204 140 L185 123 A73 73 0 0 1 35 123 Z" fill="#0d3250" stroke="#f5b51a" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M20 140 L8 130 L28 124 L32 136 Z" fill="#0d3250" stroke="#f5b51a" stroke-width="3"/>
+    <path d="M200 140 L212 130 L192 124 L188 136 Z" fill="#0d3250" stroke="#f5b51a" stroke-width="3"/>
+    <text font-size="13.5" font-weight="800" fill="#ffffff" letter-spacing="0.3">
+      <textPath href="#botArc" startOffset="50%" text-anchor="middle">PEDRO CUADRO HERRERA</textPath>
+    </text>
+
+    <!-- Shield -->
+    <path d="M110 42 L162 66 L162 114 C162 146 138 166 110 178 C82 166 58 146 58 114 L58 66 Z" fill="#0d3250" stroke="#f5b51a" stroke-width="5"/>
+    <clipPath id="shieldClip">
+      <path d="M110 48 L156 70 L156 114 C156 142 134 160 110 171 C86 160 64 142 64 114 L64 70 Z"/>
+    </clipPath>
+    <g clip-path="url(#shieldClip)">
+      <!-- Quadrants -->
+      <rect x="64" y="48" width="46" height="62" fill="#0d3250"/>
+      <rect x="110" y="48" width="46" height="62" fill="#f5b51a"/>
+      <rect x="64" y="110" width="46" height="62" fill="#f5b51a"/>
+      <rect x="110" y="110" width="46" height="62" fill="#0d3250"/>
+
+      <!-- Atom (top-left) -->
+      <g transform="translate(87,86)" fill="none" stroke="#f5b51a" stroke-width="2.2">
+        <ellipse rx="14" ry="5.5" transform="rotate(0)"/>
+        <ellipse rx="14" ry="5.5" transform="rotate(60)"/>
+        <ellipse rx="14" ry="5.5" transform="rotate(120)"/>
+        <circle r="3" fill="#ffffff" stroke="none"/>
+      </g>
+
+      <!-- Open book (top-right) -->
+      <g transform="translate(133,87)" fill="#ffffff">
+        <path d="M-15 -10 Q-7 -13 0 -8 Q7 -13 15 -10 L15 9 Q7 6 0 11 Q-7 6 -15 9 Z"/>
+        <line x1="0" y1="-8" x2="0" y2="11" stroke="#f5b51a" stroke-width="1.6"/>
+      </g>
+
+      <!-- White dove (bottom-left) -->
+      <g transform="translate(87,132)" fill="#ffffff">
+        <path d="M-13 -4 C-8 -1 0 -2 4 -8 C7 -12 12 -10 10 -5 C13 -3 14 2 8 6 C4 9 -1 12 -5 14 C-4 9 -8 5 -13 -4 Z"/>
+      </g>
+
+      <!-- Gold feather (bottom-right) -->
+      <g transform="translate(132,134) rotate(-30)" fill="#f5b51a">
+        <path d="M0 -18 C7 -10 7 6 0 18 C-7 6 -7 -10 0 -18 Z"/>
+        <line x1="0" y1="-16" x2="0" y2="21" stroke="#0d3250" stroke-width="1.6"/>
+      </g>
+    </g>
+  </symbol>
+
+  <!-- Custom requested icons -->
+  <symbol id="ico-horario" viewBox="0 0 24 24">
+    <rect x="3" y="5" width="14" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <line x1="3" y1="9" x2="17" y2="9" stroke="currentColor" stroke-width="1.8"/>
+    <line x1="6.5" y1="3" x2="6.5" y2="6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    <line x1="13.5" y1="3" x2="13.5" y2="6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    <circle cx="6.8" cy="12.5" r="1" fill="currentColor"/>
+    <circle cx="10" cy="12.5" r="1" fill="currentColor"/>
+    <circle cx="13.2" cy="12.5" r="1" fill="currentColor"/>
+    <circle cx="6.8" cy="16" r="1" fill="currentColor"/>
+    <circle cx="10" cy="16" r="1" fill="currentColor"/>
+    <circle cx="13.2" cy="16" r="1" fill="currentColor"/>
+    <circle cx="17.5" cy="9.5" r="4.5" fill="currentColor"/>
+    <line x1="17.5" y1="3.5" x2="17.5" y2="5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    <line x1="15.8" y1="3.5" x2="19.2" y2="3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M17.5 7.3 V9.5 L19 10.7" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="ico-contenido" viewBox="0 0 24 24">
+    <path d="M6 3h8l4 4v13a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 5 20V4.5A1.5 1.5 0 0 1 6.5 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M14 3v4h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+    <circle cx="11.5" cy="13.5" r="4.3" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <path d="M7.5 13.5h8M11.5 9.2a6 6 0 0 0 0 8.6M11.5 9.2a6 6 0 0 1 0 8.6" fill="none" stroke="currentColor" stroke-width="1.2"/>
+  </symbol>
+
+  <symbol id="ico-agenda" viewBox="0 0 24 24">
+    <rect x="4" y="3" width="13.5" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <line x1="17.5" y1="7" x2="20" y2="7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <line x1="17.5" y1="12" x2="20" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <line x1="17.5" y1="17" x2="20" y2="17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="10.75" cy="9.5" r="2.3" fill="currentColor"/>
+    <path d="M6.8 16.5c0-2.1 1.8-3.5 3.95-3.5s3.95 1.4 3.95 3.5" fill="currentColor"/>
+  </symbol>
+
+  <symbol id="ico-observador" viewBox="0 0 24 24">
+    <g transform="rotate(-45 12 12)">
+      <rect x="8.5" y="4" width="7" height="4.5" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <rect x="7" y="4.8" width="1.5" height="3" rx="0.5" fill="currentColor"/>
+      <rect x="15.5" y="4.8" width="1.5" height="3" rx="0.5" fill="currentColor"/>
+      <line x1="12" y1="8.5" x2="12" y2="13.5" stroke="currentColor" stroke-width="1.8"/>
+      <rect x="10.3" y="13.5" width="3.4" height="6.8" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    </g>
+  </symbol>
+</svg>
+
+<!-- ===== LOGIN SCREEN ===== -->
+<section id="loginView">
+  <div class="login-top">
+    <svg class="login-crest"><use href="#pch-crest"/></svg>
+    <div class="login-school-text">
+      <h1>INSTITUCIÓN EDUCATIVA<br>PEDRO CUADRO HERRERA</h1>
+      <p>Educando en Calidad y<br>Caridad</p>
+    </div>
+  </div>
+
+  <form class="login-card" id="loginForm" novalidate>
+    <h2>Gnosoft Académico</h2>
+
+    <div class="field-group">
+      <label for="loginUser">Usuario</label>
+      <div class="input-wrap" id="userWrap">
+        <div class="input-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
+        </div>
+        <input id="loginUser" type="text" placeholder="Ingrese usuario" autocomplete="username">
+      </div>
+    </div>
+
+    <div class="field-group">
+      <label for="loginPass">Contraseña</label>
+      <div class="input-wrap" id="passWrap">
+        <div class="input-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>
+        </div>
+        <input id="loginPass" type="password" placeholder="Contraseña" autocomplete="current-password">
+        <button type="button" class="toggle-pass" id="togglePassBtn" aria-label="Mostrar contraseña">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="login-error" id="loginError">Contraseña incorrecta</div>
+
+    <button type="submit" class="btn-ingresar">Ingresar</button>
+
+    <a href="#" class="forgot-link" onclick="return false;">¿Olvidó su contraseña?</a>
+
+    <div class="social-row">
+      <a href="#" class="social-btn social-fb" onclick="return false;" aria-label="Facebook">f</a>
+      <a href="#" class="social-btn social-ig" onclick="return false;" aria-label="Instagram">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3.5"/><circle cx="17" cy="7" r="1" fill="currentColor" stroke="none"/></svg>
+      </a>
+      <a href="#" class="social-btn social-tw" onclick="return false;" aria-label="Twitter">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M22 5.9a8.3 8.3 0 0 1-2.4.7 4.2 4.2 0 0 0 1.8-2.3 8.3 8.3 0 0 1-2.6 1 4.1 4.1 0 0 0-7 3.8A11.7 11.7 0 0 1 3.4 4.8a4.1 4.1 0 0 0 1.3 5.5 4.1 4.1 0 0 1-1.9-.5v.1a4.1 4.1 0 0 0 3.3 4 4.2 4.2 0 0 1-1.8.1 4.1 4.1 0 0 0 3.8 2.8A8.3 8.3 0 0 1 2 18.6a11.7 11.7 0 0 0 6.3 1.8c7.6 0 11.7-6.3 11.7-11.7v-.5A8.4 8.4 0 0 0 22 5.9z"/></svg>
+      </a>
+      <a href="#" class="social-btn social-yt" onclick="return false;" aria-label="YouTube">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="6" width="18" height="12" rx="3" fill="white"/><polygon points="10,9.5 15.5,12 10,14.5" fill="#cd201f"/></svg>
+      </a>
+    </div>
+  </form>
+
+  <div class="store-row">
+    <a href="#" class="store-badge" onclick="return false;">
+      <svg width="22" height="22" viewBox="0 0 24 24"><polygon points="3,2 21,12 3,22" fill="#34a853"/><polygon points="3,2 14,12 3,22" fill="#4285f4"/></svg>
+      <div><small>DISPONIBLE EN</small><strong>Google Play</strong></div>
+    </a>
+    <a href="#" class="store-badge" onclick="return false;">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M16.5 13c0-2.1 1.7-3.1 1.8-3.2-1-1.4-2.5-1.6-3.1-1.6-1.3-.1-2.5.8-3.2.8-.7 0-1.7-.8-2.8-.7-1.4 0-2.7.8-3.4 2.1-1.5 2.5-.4 6.2 1 8.2.7 1 1.5 2.1 2.6 2 1 0 1.4-.7 2.7-.7s1.6.7 2.7.7c1.1 0 1.9-1 2.5-2 .8-1.2 1.1-2.3 1.2-2.4-.1 0-2-.8-2-3.2zM14.3 6.7c.6-.7 1-1.7.9-2.7-.9 0-1.9.6-2.5 1.3-.5.6-1 1.6-.9 2.6 1 .1 1.9-.5 2.5-1.2z"/></svg>
+      <div><small>Consíguelo en el</small><strong>App Store</strong></div>
+    </a>
+  </div>
+
+  <footer class="login-footer">
+    <div>CÚCUTA - NORTE DE SANTANDER</div>
+    <div>Gnosoft - Todos los Derechos Reservados ©</div>
+  </footer>
+</section>
+
+<!-- ===== MAIN APP VIEW ===== -->
+<section id="appView">
+  <header class="app-header">
+    <div class="header-left">
+      <button class="menu-btn" id="openMenuBtn" aria-label="Abrir menú">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+      <div class="header-logo-circle">
+        <svg width="36" height="36"><use href="#pch-crest"/></svg>
+      </div>
+      <div class="header-title">
+        <span>Gnosoft</span>
+        <strong>Académico</strong>
+      </div>
+    </div>
+    <button class="btn-salir" id="logoutBtn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      Salir
+    </button>
+  </header>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="drawer">
+    <div class="drawer-head">
+      <div class="header-logo-circle"><svg width="36" height="36"><use href="#pch-crest"/></svg></div>
+      <div>
+        <div style="font-size:0.8rem;opacity:0.9;">Estudiante</div>
+        <div style="font-weight:700;font-size:1rem;">Amaya</div>
+      </div>
+    </div>
+    <nav class="drawer-nav">
+      <button class="nav-item active" data-target="inicio">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
+        Inicio
+      </button>
+      <button class="nav-item" data-target="horario">
+        <svg><use href="#ico-horario"/></svg>
+        Horario
+      </button>
+      <button class="nav-item" data-target="contenido">
+        <svg><use href="#ico-contenido"/></svg>
+        Contenido Asignaturas
+      </button>
+      <button class="nav-item" data-target="agenda">
+        <svg><use href="#ico-agenda"/></svg>
+        Agenda Escolar
+      </button>
+      <button class="nav-item" data-target="observador">
+        <svg><use href="#ico-observador"/></svg>
+        Observador Estudiante
+      </button>
+      <button class="nav-item" data-target="atencion">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5c2.5 0 5 1.5 5 4"/></svg>
+        Atención a Padres
+      </button>
+      <button class="nav-item" data-target="cronograma">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="16" y1="2" x2="16" y2="6"/></svg>
+        Cronograma Actividades
+      </button>
+      <button class="nav-item" data-target="boletin">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 3h14v18l-3-2-4 2-4-2-3 2V3z"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="12" y2="16"/></svg>
+        Boletín de Notas
+      </button>
+    </nav>
+  </aside>
+
+  <main class="app-main">
+    <!-- Inicio -->
+    <div class="section-page active" id="page-inicio">
+      <div class="section-header"><h2>Inicio</h2></div>
+      <div class="card">
+        <h3 style="margin-bottom:6px;color:var(--navy);">Bienvenido(a), Amaya</h3>
+        <p style="color:#475569;font-size:0.95rem;">Institución Educativa Pedro Cuadro Herrera · Año lectivo 2026</p>
+      </div>
+      <div class="grid-2">
+        <div class="card"><div class="stat-label">Promedio General</div><div class="stat-value">4.3 / 5.0</div></div>
+        <div class="card"><div class="stat-label">Asistencia</div><div class="stat-value">96%</div></div>
+        <div class="card"><div class="stat-label">Tareas Pendientes</div><div class="stat-value">2</div></div>
+        <div class="card"><div class="stat-label">Estado</div><div class="stat-value" style="color:#15803d;">Activo</div></div>
+      </div>
+    </div>
+
+    <!-- Horario -->
+    <div class="section-page" id="page-horario">
+      <div class="section-header">
+        <svg><use href="#ico-horario"/></svg>
+        <h2>Horario</h2>
+      </div>
+      <div class="tabs" id="horarioTabs">
+        <button class="tab-btn active" data-day="lunes">Lunes</button>
+        <button class="tab-btn" data-day="martes">Martes</button>
+        <button class="tab-btn" data-day="miercoles">Miércoles</button>
+        <button class="tab-btn" data-day="jueves">Jueves</button>
+        <button class="tab-btn" data-day="viernes">Viernes</button>
+      </div>
+      <div class="card table-wrap">
+        <table>
+          <thead><tr><th>Hora</th><th>Asignatura</th><th>Docente</th><th>Salón</th></tr></thead>
+          <tbody id="horarioBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Contenido Asignaturas -->
+    <div class="section-page" id="page-contenido">
+      <div class="section-header">
+        <svg><use href="#ico-contenido"/></svg>
+        <h2>Contenido Asignaturas</h2>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-head">Matemáticas <span>+</span></button>
+        <div class="accordion-body">Unidad 1: Números racionales y ecuaciones lineales. Guía práctica disponible.</div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-head">Lengua Castellana <span>+</span></button>
+        <div class="accordion-body">Comprensión lectora, textos argumentativos y taller de ortografía.</div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-head">Ciencias Naturales <span>+</span></button>
+        <div class="accordion-body">Célula, tejidos y ecosistemas locales de Norte de Santander.</div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-head">Inglés <span>+</span></button>
+        <div class="accordion-body">Present simple, past simple y vocabulario de rutina diaria.</div>
+      </div>
+    </div>
+
+    <!-- Agenda Escolar -->
+    <div class="section-page" id="page-agenda">
+      <div class="section-header">
+        <svg><use href="#ico-agenda"/></svg>
+        <h2>Agenda Escolar</h2>
+      </div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <strong>Taller de Matemáticas</strong><span class="badge badge-amber">Pendiente</span>
+        </div>
+        <p style="font-size:0.9rem;color:#475569;">Entregar ejercicios 1 al 10 de ecuaciones lineales en el cuaderno.</p>
+      </div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <strong>Exposición de Ciencias</strong><span class="badge badge-green">Completada</span>
+        </div>
+        <p style="font-size:0.9rem;color:#475569;">Presentación en grupo sobre ecosistemas.</p>
+      </div>
+    </div>
+
+    <!-- Observador Estudiante -->
+    <div class="section-page" id="page-observador">
+      <div class="section-header">
+        <svg><use href="#ico-observador"/></svg>
+        <h2>Observador Estudiante</h2>
+      </div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+          <strong>Reconocimiento positivo</strong><span class="badge badge-green">Convivencia</span>
+        </div>
+        <p style="font-size:0.9rem;color:#475569;">Excelente participación y respeto durante las actividades institucionales.</p>
+      </div>
+    </div>
+
+    <!-- Atención a Padres -->
+    <div class="section-page" id="page-atencion">
+      <div class="section-header"><h2>Atención a Padres</h2></div>
+      <div class="card table-wrap">
+        <table>
+          <thead><tr><th>Docente</th><th>Asignatura</th><th>Día</th><th>Hora</th></tr></thead>
+          <tbody>
+            <tr><td>Prof. Carlos Méndez</td><td>Matemáticas</td><td>Martes</td><td>8:00 - 9:00 AM</td></tr>
+            <tr><td>Prof. Laura Gómez</td><td>Lengua Castellana</td><td>Jueves</td><td>9:30 - 10:30 AM</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Cronograma Actividades -->
+    <div class="section-page" id="page-cronograma">
+      <div class="section-header"><h2>Cronograma Actividades</h2></div>
+      <div class="card">
+        <strong>Reunión de Padres de Familia</strong>
+        <p style="font-size:0.9rem;color:#475569;margin-top:4px;">Entrega de informes académicos del periodo.</p>
+      </div>
+      <div class="card">
+        <strong>Jornada Cultural y Deportiva</strong>
+        <p style="font-size:0.9rem;color:#475569;margin-top:4px;">Actividades integradas en la cancha principal.</p>
+      </div>
+    </div>
+
+    <!-- Boletín de Notas -->
+    <div class="section-page" id="page-boletin">
+      <div class="section-header"><h2>Boletín de Notas</h2></div>
+      <div class="card table-wrap">
+        <table>
+          <thead><tr><th>Asignatura</th><th>P1</th><th>P2</th><th>Def.</th><th>Desempeño</th></tr></thead>
+          <tbody>
+            <tr><td>Matemáticas</td><td>4.2</td><td>4.4</td><td><strong>4.3</strong></td><td><span class="badge badge-green">Alto</span></td></tr>
+            <tr><td>Lengua Castellana</td><td>4.0</td><td>4.3</td><td><strong>4.2</strong></td><td><span class="badge badge-green">Alto</span></td></tr>
+            <tr><td>Ciencias Naturales</td><td>4.5</td><td>4.6</td><td><strong>4.6</strong></td><td><span class="badge badge-green">Superior</span></td></tr>
+            <tr><td>Inglés</td><td>3.9</td><td>4.1</td><td><strong>4.0</strong></td><td><span class="badge">Alto</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</section>
+
+<script>
+  // Login logic
+  const loginView = document.getElementById('loginView');
+  const appView = document.getElementById('appView');
+  const loginForm = document.getElementById('loginForm');
+  const loginUser = document.getElementById('loginUser');
+  const loginPass = document.getElementById('loginPass');
+  const userWrap = document.getElementById('userWrap');
+  const passWrap = document.getElementById('passWrap');
+  const loginError = document.getElementById('loginError');
+  const togglePassBtn = document.getElementById('togglePassBtn');
+
+  togglePassBtn.addEventListener('click', () => {
+    loginPass.type = loginPass.type === 'password' ? 'text' : 'password';
+  });
+
+  loginForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const u = loginUser.value.trim().toLowerCase();
+    const p = loginPass.value;
+    if (u === 'amaya' && p === 'jenny') {
+      loginError.style.display = 'none';
+      userWrap.classList.remove('error');
+      passWrap.classList.remove('error');
+      loginView.style.display = 'none';
+      appView.style.display = 'flex';
+    } else {
+      loginError.style.display = 'block';
+      userWrap.classList.add('error');
+      passWrap.classList.add('error');
+    }
+  });
+
+  document.getElementById('logoutBtn').addEventListener('click', () => {
+    appView.style.display = 'none';
+    loginView.style.display = 'flex';
+    loginPass.value = '';
+    loginError.style.display = 'none';
+    userWrap.classList.remove('error');
+    passWrap.classList.remove('error');
+  });
+
+  // Drawer navigation
+  const drawer = document.getElementById('drawer');
+  const backdrop = document.getElementById('drawerBackdrop');
+  const openDrawer = () => { drawer.classList.add('open'); backdrop.classList.add('open'); };
+  const closeDrawer = () => { drawer.classList.remove('open'); backdrop.classList.remove('open'); };
+  document.getElementById('openMenuBtn').addEventListener('click', openDrawer);
+  backdrop.addEventListener('click', closeDrawer);
+
+  document.querySelectorAll('.nav-item').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.section-page').forEach(p => p.classList.remove('active'));
+      document.getElementById('page-' + btn.dataset.target).classList.add('active');
+      closeDrawer();
+    });
+  });
+
+  // Horario data
+  const horarioData = {
+    lunes: [
+      ['7:00 - 8:00', 'Matemáticas', 'Carlos Méndez', '201'],
+      ['8:00 - 9:00', 'Lengua Castellana', 'Laura Gómez', '201'],
+      ['9:30 - 10:30', 'Ciencias Naturales', 'Diana Ruiz', 'Lab 1'],
+      ['10:30 - 11:30', 'Inglés', 'Andrés Silva', '201']
+    ],
+    martes: [
+      ['7:00 - 8:00', 'Sociales', 'Marta Peña', '202'],
+      ['8:00 - 9:00', 'Informática', 'Luis Rojas', 'Sala 2'],
+      ['9:30 - 10:30', 'Educación Física', 'Jorge Díaz', 'Cancha'],
+      ['10:30 - 11:30', 'Matemáticas', 'Carlos Méndez', '201']
+    ],
+    miercoles: [
+      ['7:00 - 8:00', 'Inglés', 'Andrés Silva', '201'],
+      ['8:00 - 9:00', 'Artística', 'Sofía Castro', 'Taller'],
+      ['9:30 - 10:30', 'Lengua Castellana', 'Laura Gómez', '201'],
+      ['10:30 - 11:30', 'Ética', 'Marta Peña', '201']
+    ],
+    jueves: [
+      ['7:00 - 8:00', 'Ciencias Naturales', 'Diana Ruiz', 'Lab 1'],
+      ['8:00 - 9:00', 'Matemáticas', 'Carlos Méndez', '201'],
+      ['9:30 - 10:30', 'Religión', 'Marta Peña', '201'],
+      ['10:30 - 11:30', 'Sociales', 'Marta Peña', '202']
+    ],
+    viernes: [
+      ['7:00 - 8:00', 'Informática', 'Luis Rojas', 'Sala 2'],
+      ['8:00 - 9:00', 'Educación Física', 'Jorge Díaz', 'Cancha'],
+      ['9:30 - 10:30', 'Lengua Castellana', 'Laura Gómez', '201'],
+      ['10:30 - 11:30', 'Inglés', 'Andrés Silva', '201']
+    ]
+  };
+  const horarioBody = document.getElementById('horarioBody');
+  function renderHorario(day) {
+    horarioBody.innerHTML = horarioData[day].map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('');
+  }
+  renderHorario('lunes');
+  document.querySelectorAll('#horarioTabs .tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#horarioTabs .tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderHorario(btn.dataset.day);
+    });
+  });
+
+  // Accordions
+  document.querySelectorAll('.accordion-head').forEach(head => {
+    head.addEventListener('click', () => {
+      const item = head.parentElement;
+      item.classList.toggle('open');
+      head.querySelector('span').textContent = item.classList.contains('open') ? '−' : '+';
+    });
+  });
+</script>
+</body>
+</html>
